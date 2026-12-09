@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Good Enough to Work, Good Enough to Stay: The Game</title>
+<meta name="claude:search" content="A bilingual (English and Punjabi) choose-your-path game where you play an international student in Brampton facing wage theft. Each of six scenes has two choices, illustrated with small animated graphics. No ending is happy. Ends with a link to donate to the Naujawan Support Network. Resembles a text adventure or interactive fiction.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bebas+Neue&family=Noto+Sans+Gurmukhi:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--card:#fff;--ink:#111;--acc:#b8173f;--soft:#ffe9ed;--sec:#ffb3be;--scale:1;color-scheme:light}
+
+
+:root[data-contrast="high"]{--bg:#000;--card:#000;--ink:#fff;--acc:#ffeb3b;--soft:#000;--sec:#ffeb3b;color-scheme:dark}
+*{box-sizing:border-box}
+html{font-size:calc(100% * var(--scale))}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.7 "Atkinson Hyperlegible","Noto Sans Gurmukhi",Verdana,sans-serif;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);min-height:100vh}
+h1,h2{font-family:"Bebas Neue","Noto Sans Gurmukhi",Impact,sans-serif;font-weight:400;line-height:1;margin:0 0 .6rem}
+h1{font-size:clamp(2.8rem,10vw,5.5rem)}h2{font-size:clamp(2rem,6vw,3.2rem)}
+:lang(pa) h1,:lang(pa) h2{font-weight:700;line-height:1.35}
+h1{font-size:clamp(2.2rem,8vw,4.2rem)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+:root[data-contrast="high"] :focus-visible{outline-color:#fff}
+.wrap{max-width:54rem;margin:0 auto;padding:.8rem 1rem 3rem}
+.top{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:flex-end;margin-bottom:.8rem}
+button,.btn{font:inherit;font-weight:700;min-height:44px;border:3px solid var(--ink);border-radius:999px;padding:.4rem 1.1rem;background:var(--ink);color:var(--card);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button[aria-pressed="true"]{background:var(--acc);color:var(--card)}
+.sc{background:var(--soft);border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--acc);height:min(32vh,260px);display:flex;justify-content:center;overflow:hidden}
+svg{height:100%;max-width:100%}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:1.1rem 1.3rem;margin-top:1.2rem}
+.card p{margin:.5rem 0;max-width:44rem}
+.note{border:3px solid var(--ink);border-radius:14px;padding:.6rem .9rem}
+.big{font-size:1.2rem;padding:.6rem 2rem;background:var(--acc)}
+.opts{display:grid;gap:.9rem;margin:1rem 0}
+@media (min-width:700px){.opts{grid-template-columns:1fr 1fr}}
+.opt{text-align:left;justify-content:flex-start;border-radius:18px;background:var(--card);color:var(--ink);padding:.9rem 1rem;min-height:76px;box-shadow:5px 5px 0 var(--acc)}
+.opt b{background:var(--ink);color:var(--card);border-radius:8px;padding:0 .55rem;margin-right:.6rem}
+.ms{display:grid;gap:.4rem;margin:.8rem 0}
+.mt{display:flex;gap:.6rem;align-items:center}.mt span{min-width:7.5rem;font-weight:700}
+.b{flex:1;height:18px;border:3px solid var(--ink);border-radius:99px;overflow:hidden;background:var(--soft)}
+.b i{display:block;height:100%;background:var(--acc);transition:width .8s}
+.src{font-size:.85rem}
+.pg{animation:in .5s ease-out}body{border-top:10px solid var(--acc)}h1{color:var(--acc)}.card{box-shadow:0 10px 28px rgba(0,0,0,.1)}.note{background:var(--soft)}.opt:hover{background:var(--soft)}
+.k{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.a,.c,.y,.g,.w{stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+.a{fill:var(--acc)}.c{fill:var(--card)}.y{fill:#ffd9df}.g{fill:var(--sec)}.w{fill:#fff;stroke:none}
+.t{fill:var(--ink);font:700 15px "Atkinson Hyperlegible",sans-serif}.t.w{fill:#fff}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes beat{50%{transform:scale(1.07)}}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.bob{animation:bob 3s ease-in-out infinite}.beat{animation:beat 1.3s ease-in-out infinite}.rise{animation:rise .8s ease-out both}.shake{animation:shake .6s 2}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top" role="group" aria-label="Settings">
+<button type="button" id="lg" lang="pa">ਪੰਜਾਬੀ</button>
+<button type="button" id="sm" aria-label="Smaller text">A−</button>
+<button type="button" id="bg" aria-label="Bigger text">A+</button>
+<button type="button" id="hc" aria-pressed="false">Contrast</button>
+</div>
+<main id="app"></main>
+</div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},R=document.documentElement,lg='en',sc=1,hc=false,m=0,w=0,i=0,sm=0,sw=0,last,act=null,ord=[0,0,0,0,0,0];
+try{var v=JSON.parse(localStorage.getItem('gg')||'null');if(v){lg=v.lg||lg;sc=v.sc||1;hc=!!v.hc}}catch(e){}
+function sv(){try{localStorage.setItem('gg',JSON.stringify({lg:lg,sc:sc,hc:hc}))}catch(e){}}
+var DON="https://www.gofundme.com/f/NSN-legal-defence-fund";
+var SRC="Karki et al., 2026; Clark, 2022; Benach et al., 2014; Sasitharan, 2023; Siddiqui, 2024; Nanwa, 2022; Motla, 2023; NSN, n.d.; Southern Ontario Committee, 2025.";
+var FX=[[30,-10],[-10,-15],[-10,10],[0,15],[0,5]];
+var G=[
+'<circle class="y" cx="330" cy="45" r="22"/><rect class="c" x="90" y="70" width="220" height="110" rx="8"/><rect class="a" x="90" y="52" width="220" height="32"/><text class="t w" x="200" y="75" text-anchor="middle">OPEN</text><rect class="y bob" x="160" y="108" width="80" height="72" rx="6"/><circle class="k" cx="228" cy="146" r="3"/>',
+'<g class="bob"><rect class="c" x="60" y="70" width="150" height="95" rx="8"/><path class="k" d="M60 78 L135 125 L210 78"/><text class="t" x="135" y="58" text-anchor="middle">$100 / 12h</text></g><circle class="c" cx="300" cy="115" r="50"/><path class="k beat" style="transform-origin:300px 115px" d="M300 115 V80 M300 115 L322 125"/>',
+'<g class="beat" style="transform-origin:200px 105px"><path class="a" d="M200 175 C90 100 110 20 200 65 C290 20 310 100 200 175Z"/><path class="k" d="M200 65 L186 100 L210 118 L192 150"/><rect class="c" x="168" y="90" width="64" height="22" rx="8" transform="rotate(-35 200 101)"/></g>',
+'<rect class="c" x="140" y="10" width="120" height="180" rx="18"/><rect class="a" x="152" y="32" width="96" height="100" rx="8"/><path class="w beat" style="transform-origin:200px 82px" d="M185 62 L218 82 L185 102Z"/><path class="k" d="M165 150 H235 M165 166 H210"/>',
+'<rect class="c" x="150" y="40" width="100" height="140" rx="6"/><circle class="k" cx="230" cy="115" r="3"/><g class="rise"><path class="k" d="M60 180 V90"/><rect class="g" x="30" y="58" width="64" height="34" rx="4"/></g><g class="rise" style="animation-delay:.3s"><path class="k" d="M340 180 V90"/><rect class="y" x="308" y="58" width="64" height="34" rx="4"/></g><circle class="a" cx="110" cy="168" r="12"/><circle class="a" cx="135" cy="168" r="12"/><circle class="a" cx="265" cy="168" r="12"/><circle class="a" cx="290" cy="168" r="12"/>',
+'<rect class="c" x="40" y="45" width="190" height="95" rx="10"/><path class="k" d="M60 85 H150 M60 105 H120"/><circle class="g beat" style="transform-origin:190px 80px" cx="190" cy="80" r="24"/><path class="k" d="M178 80 L187 90 L203 68"/><rect class="c" x="260" y="45" width="100" height="100" rx="10"/><rect class="a" x="260" y="45" width="100" height="26"/><path class="k" d="M275 95 L345 125 M345 95 L275 125"/>',
+'<g class="shake" style="transform-origin:200px 120px"><path class="k" stroke-width="12" d="M155 90 V68 A45 45 0 0 1 245 68 V90"/><rect class="a" x="130" y="90" width="140" height="95" rx="14"/><circle class="c" cx="200" cy="135" r="18"/></g>',
+'<circle class="y" cx="320" cy="55" r="24"/><rect x="0" y="160" width="400" height="40" fill="var(--soft)"/><path class="k" d="M0 160 H400 M200 170 V40"/><path class="g" d="M200 50 H125 L108 68 L125 86 H200Z"/><path class="a" d="M200 98 H275 L292 116 L275 134 H200Z"/>'];
+var L={
+en:{t:"Good enough to work, good enough to stay",mo:"Money",we:"Wellbeing",sn:"Scene",
+intro:"You are an international student in Brampton. Every choice has a cost. Make it through six scenes.",
+note:"This game mentions suicide and money stress. In Canada, call or text 9-8-8.",
+based:"Based on research and real events, including Satinder Kaur Grewal’s story. Scenes are dramatized.",
+start:"Start",why:"Why this matters",cont:"Continue",trap:"The trap closes",retry:"Try this scene again",over:"Start over",
+real:"Real students are not choosing badly. The rules make these choices impossible. If you are struggling, call or text 9-8-8 in Canada.",
+end:"The end",nofix:"No choice you made fixed the system. What would: a path to permanent residency, permits not tied to one employer, government inspections, and OHIP for students.",
+slogan:"Good enough to work, good enough to stay.",
+don:"NSN is a community group that wins back unpaid wages. Its legal defence fund helps it face defamation lawsuits.",
+dbtn:"Donate to NSN’s legal defence fund",tab:"(opens in a new tab)",again:"Play again",lang:"ਪੰਜਾਬੀ",
+cap:["A restaurant door at night","A pay envelope and a clock","A bandaged heart","A phone showing a protest video","A crowd with signs at a door","A cheque and a calendar running out","A closed padlock","A signpost at dusk"],
+s:[
+["Rent is due, and your tuition is over five times what a domestic student pays. Your permit allows only 20 hours of work a week. A restaurant will hire you: cash pay, 12-hour shifts, and a promise to help with permanent residency.","Take the job","Refuse and keep looking","Most would. Many employers simply would not hire international students (Karki et al., 2026).","No income. The rent goes unpaid and your savings run out. You go home in debt.","Saying no was never a real option for many students."],
+["Months pass. You earn about $100 for a 12-hour shift, roughly $8 an hour, and some pay never arrives.","Ask to be put on payroll and record every shift","Stay quiet to protect the residency promise","Managers tell you to come back next year. When your status depends on your boss, your boss holds the power (Clark, 2022).","You keep working for the promise. About $18,000 goes unpaid, you have no proof, and your strength gives out.","Ontario relies on workers to file their own complaints (Siddiqui, 2024)."],
+["You can’t sleep or eat. Rent and food are hard to cover, and family in India find it hard to believe this happens in Canada. You have no OHIP, only costly private insurance with gaps.","Tell someone you trust how bad it is","Hide it and keep going alone","Reaching out matters. Insecure work is a major cause of poor health (Benach et al., 2014).","You stop answering calls and carry it alone, until you can’t. No one knew how bad it was.","Canada does not track international student deaths, so no one is counting (Sasitharan, 2023)."],
+["A friend shows you videos of international students protesting wage theft in Brampton. They are the Naujawan Support Network (NSN). Labour courts can take a long time and often return only part of what is owed.","Contact NSN","Wait for the labour courts","NSN began in 2021 after Brampton funeral homes warned of student suicides. It reviews your case and delivers a demand to your employer with a deadline (Motla, 2023).","Months pass with no pay. Your permit runs out while the claim sits. You leave with nothing.","Courts are slow and often compensate only a fraction (Clark, 2022)."],
+["NSN delivers the demand. The owner ignores it. Members plan a protest at the restaurant door, with signs in Punjabi and a free meal. You could stand with them in public. Workers at a Mississauga bakery once stayed away from a protest, afraid of deportation.","Stand at the door with NSN","Stay home, afraid of deportation","Going public is a risk, and together it is a smaller one. NSN’s teaching is that people solve their problems with their own hands (Dhunna & Gill, 2022).","You stay home. Without you the case is weaker and the employer keeps the money. Fear keeps wage theft hidden.","Fear of deportation keeps each worker alone (Siddiqui, 2024)."],
+["Chat Hut pays $16,495.29 of the roughly $18,000 owed. It is real money and it matters. But your permit is running out, there is still no path to stay, and the restaurant is hiring again.","Join NSN’s fight to change the rules","Take the money and move on quietly","You march with NSN. Employers have filed three defamation lawsuits against members. Former students facing deportation camped in Brampton for 143 days, ending January 19, 2025. You are tired and unsure you can stay, but you are not alone.","You keep your wages and your quiet. Your permit ends and no path to stay opens. Soon another student may be offered the same job on the same terms."]]},
+pa:{t:"ਕੰਮ ਲਈ ਕਾਫ਼ੀ ਚੰਗੇ, ਰਹਿਣ ਲਈ ਵੀ ਕਾਫ਼ੀ ਚੰਗੇ",mo:"ਪੈਸਾ",we:"ਮਨ ਦੀ ਸਿਹਤ",sn:"ਦ੍ਰਿਸ਼",
+intro:"ਤੁਸੀਂ ਬਰੈਂਪਟਨ ਵਿੱਚ ਇੱਕ ਅੰਤਰਰਾਸ਼ਟਰੀ ਵਿਦਿਆਰਥੀ ਹੋ। ਹਰ ਚੋਣ ਦੀ ਇੱਕ ਕੀਮਤ ਹੈ। ਛੇ ਦ੍ਰਿਸ਼ਾਂ ਵਿੱਚੋਂ ਲੰਘੋ।",
+note:"ਇਸ ਖੇਡ ਵਿੱਚ ਖ਼ੁਦਕੁਸ਼ੀ ਅਤੇ ਪੈਸੇ ਦੀ ਚਿੰਤਾ ਦਾ ਜ਼ਿਕਰ ਹੈ। ਕੈਨੇਡਾ ਵਿੱਚ 9-8-8 ’ਤੇ ਕਾਲ ਜਾਂ ਟੈਕਸਟ ਕਰੋ।",
+based:"ਖੋਜ ਅਤੇ ਅਸਲ ਘਟਨਾਵਾਂ ’ਤੇ ਆਧਾਰਿਤ, ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਸਤਿੰਦਰ ਕੌਰ ਗਰੇਵਾਲ ਦੀ ਕਹਾਣੀ ਵੀ ਹੈ। ਦ੍ਰਿਸ਼ ਨਾਟਕੀ ਰੂਪ ਵਿੱਚ ਹਨ।",
+start:"ਸ਼ੁਰੂ ਕਰੋ",why:"ਇਹ ਕਿਉਂ ਅਹਿਮ ਹੈ",cont:"ਅੱਗੇ ਵਧੋ",trap:"ਜਾਲ ਬੰਦ ਹੋ ਗਿਆ",retry:"ਇਹ ਦ੍ਰਿਸ਼ ਦੁਬਾਰਾ ਖੇਡੋ",over:"ਸ਼ੁਰੂ ਤੋਂ ਖੇਡੋ",
+real:"ਅਸਲੀ ਵਿਦਿਆਰਥੀ ਮਾੜੀਆਂ ਚੋਣਾਂ ਨਹੀਂ ਕਰ ਰਹੇ। ਨਿਯਮ ਹੀ ਇਹ ਚੋਣਾਂ ਨਾਮੁਮਕਿਨ ਬਣਾਉਂਦੇ ਹਨ। ਜੇ ਤੁਸੀਂ ਔਖੇ ਹੋ, ਤਾਂ ਕੈਨੇਡਾ ਵਿੱਚ 9-8-8 ’ਤੇ ਕਾਲ ਜਾਂ ਟੈਕਸਟ ਕਰੋ।",
+end:"ਸਮਾਪਤ",nofix:"ਤੁਹਾਡੀ ਕੋਈ ਵੀ ਚੋਣ ਇਸ ਪ੍ਰਣਾਲੀ ਨੂੰ ਨਹੀਂ ਸੁਧਾਰ ਸਕੀ। ਕੀ ਸੁਧਾਰ ਸਕਦਾ ਹੈ: ਪੱਕੀ ਰਿਹਾਇਸ਼ ਦਾ ਰਾਹ, ਇੱਕ ਮਾਲਕ ਨਾਲ ਨਾ ਬੱਝੇ ਪਰਮਿਟ, ਸਰਕਾਰੀ ਜਾਂਚ, ਅਤੇ ਵਿਦਿਆਰਥੀਆਂ ਲਈ OHIP।",
+slogan:"ਕੰਮ ਲਈ ਕਾਫ਼ੀ ਚੰਗੇ, ਰਹਿਣ ਲਈ ਵੀ ਕਾਫ਼ੀ ਚੰਗੇ।",
+don:"NSN ਇੱਕ ਭਾਈਚਾਰਕ ਸਮੂਹ ਹੈ ਜੋ ਨਾ ਮਿਲੀ ਤਨਖ਼ਾਹ ਵਾਪਸ ਦਿਵਾਉਂਦਾ ਹੈ। ਇਸਦਾ ਕਾਨੂੰਨੀ ਬਚਾਅ ਫੰਡ ਮਾਣਹਾਨੀ ਮੁਕੱਦਮਿਆਂ ਦਾ ਸਾਹਮਣਾ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹੈ।",
+dbtn:"NSN ਦੇ ਕਾਨੂੰਨੀ ਬਚਾਅ ਫੰਡ ਨੂੰ ਦਾਨ ਦਿਓ",tab:"(ਨਵੇਂ ਟੈਬ ਵਿੱਚ ਖੁੱਲ੍ਹਦਾ ਹੈ)",again:"ਦੁਬਾਰਾ ਖੇਡੋ",lang:"English",
+cap:["ਰਾਤ ਨੂੰ ਇੱਕ ਰੈਸਟੋਰੈਂਟ ਦਾ ਦਰਵਾਜ਼ਾ","ਤਨਖ਼ਾਹ ਦਾ ਲਿਫ਼ਾਫ਼ਾ ਅਤੇ ਘੜੀ","ਪੱਟੀ ਬੰਨ੍ਹਿਆ ਦਿਲ","ਪ੍ਰਦਰਸ਼ਨ ਦੀ ਵੀਡੀਓ ਵਾਲਾ ਫ਼ੋਨ","ਤਖ਼ਤੀਆਂ ਨਾਲ ਦਰਵਾਜ਼ੇ ਅੱਗੇ ਭੀੜ","ਇੱਕ ਚੈੱਕ ਅਤੇ ਮੁੱਕਦਾ ਕੈਲੰਡਰ","ਇੱਕ ਬੰਦ ਤਾਲਾ","ਸ਼ਾਮ ਵੇਲੇ ਇੱਕ ਦਿਸ਼ਾ-ਸੂਚਕ ਖੰਭਾ"],
+s:[
+["ਕਿਰਾਇਆ ਦੇਣਾ ਹੈ, ਅਤੇ ਤੁਹਾਡੀ ਫ਼ੀਸ ਘਰੇਲੂ ਵਿਦਿਆਰਥੀ ਨਾਲੋਂ ਪੰਜ ਗੁਣਾ ਤੋਂ ਵੱਧ ਹੈ। ਤੁਹਾਡਾ ਪਰਮਿਟ ਹਫ਼ਤੇ ਵਿੱਚ ਸਿਰਫ਼ 20 ਘੰਟੇ ਕੰਮ ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦਾ ਹੈ। ਇੱਕ ਰੈਸਟੋਰੈਂਟ ਤੁਹਾਨੂੰ ਰੱਖਣ ਲਈ ਤਿਆਰ ਹੈ: ਨਕਦ ਤਨਖ਼ਾਹ, 12 ਘੰਟੇ ਦੀਆਂ ਸ਼ਿਫ਼ਟਾਂ, ਅਤੇ ਪੱਕੀ ਰਿਹਾਇਸ਼ ਵਿੱਚ ਮਦਦ ਦਾ ਵਾਅਦਾ।","ਨੌਕਰੀ ਲੈ ਲਵੋ","ਨਾਂਹ ਕਰੋ ਅਤੇ ਹੋਰ ਲੱਭੋ","ਬਹੁਤੇ ਇਹੀ ਕਰਨਗੇ। ਕਈ ਮਾਲਕ ਅੰਤਰਰਾਸ਼ਟਰੀ ਵਿਦਿਆਰਥੀਆਂ ਨੂੰ ਰੱਖਦੇ ਹੀ ਨਹੀਂ (Karki et al., 2026)।","ਕੋਈ ਕਮਾਈ ਨਹੀਂ। ਕਿਰਾਇਆ ਬਕਾਇਆ ਰਹਿ ਜਾਂਦਾ ਹੈ ਅਤੇ ਬੱਚਤ ਮੁੱਕ ਜਾਂਦੀ ਹੈ। ਤੁਸੀਂ ਕਰਜ਼ੇ ਨਾਲ ਘਰ ਮੁੜ ਜਾਂਦੇ ਹੋ।","ਕਈ ਵਿਦਿਆਰਥੀਆਂ ਲਈ ਨਾਂਹ ਕਹਿਣਾ ਕਦੇ ਅਸਲੀ ਵਿਕਲਪ ਨਹੀਂ ਸੀ।"],
+["ਮਹੀਨੇ ਲੰਘਦੇ ਹਨ। ਤੁਹਾਨੂੰ 12 ਘੰਟੇ ਦੀ ਸ਼ਿਫ਼ਟ ਦੇ ਲਗਭਗ $100 ਮਿਲਦੇ ਹਨ, ਯਾਨੀ ਤਕਰੀਬਨ $8 ਘੰਟਾ, ਅਤੇ ਕੁਝ ਤਨਖ਼ਾਹ ਕਦੇ ਆਉਂਦੀ ਹੀ ਨਹੀਂ।","ਪੇਰੋਲ ਵਿੱਚ ਨਾਮ ਪਾਉਣ ਲਈ ਕਹੋ ਅਤੇ ਹਰ ਸ਼ਿਫ਼ਟ ਦਾ ਰਿਕਾਰਡ ਰੱਖੋ","ਰਿਹਾਇਸ਼ ਦੇ ਵਾਅਦੇ ਲਈ ਚੁੱਪ ਰਹੋ","ਮੈਨੇਜਰ ਕਹਿੰਦੇ ਹਨ: ਅਗਲੇ ਸਾਲ ਆਉਣਾ। ਜਦੋਂ ਤੁਹਾਡਾ ਦਰਜਾ ਮਾਲਕ ’ਤੇ ਨਿਰਭਰ ਹੋਵੇ, ਤਾਂ ਤਾਕਤ ਮਾਲਕ ਕੋਲ ਹੁੰਦੀ ਹੈ (Clark, 2022)।","ਤੁਸੀਂ ਵਾਅਦੇ ਲਈ ਕੰਮ ਕਰਦੇ ਰਹਿੰਦੇ ਹੋ। ਲਗਭਗ $18,000 ਬਿਨਾਂ ਮਿਲੇ ਰਹਿ ਜਾਂਦੇ ਹਨ, ਤੁਹਾਡੇ ਕੋਲ ਕੋਈ ਸਬੂਤ ਨਹੀਂ, ਅਤੇ ਤੁਹਾਡੀ ਹਿੰਮਤ ਟੁੱਟ ਜਾਂਦੀ ਹੈ।","ਓਂਟਾਰੀਓ ਸ਼ਿਕਾਇਤ ਦਰਜ ਕਰਨ ਲਈ ਕਾਮਿਆਂ ’ਤੇ ਹੀ ਨਿਰਭਰ ਕਰਦਾ ਹੈ (Siddiqui, 2024)।"],
+["ਤੁਹਾਨੂੰ ਨੀਂਦ ਨਹੀਂ ਆਉਂਦੀ, ਖਾਣਾ ਵੀ ਨਹੀਂ ਖਾਧਾ ਜਾਂਦਾ। ਕਿਰਾਏ ਤੇ ਰਾਸ਼ਨ ਦਾ ਖ਼ਰਚਾ ਔਖਾ ਹੈ, ਅਤੇ ਭਾਰਤ ਵਿੱਚ ਪਰਿਵਾਰ ਨੂੰ ਯਕੀਨ ਨਹੀਂ ਆਉਂਦਾ ਕਿ ਕੈਨੇਡਾ ਵਿੱਚ ਅਜਿਹਾ ਹੁੰਦਾ ਹੈ। ਤੁਹਾਡੇ ਕੋਲ OHIP ਨਹੀਂ, ਸਿਰਫ਼ ਮਹਿੰਗਾ ਨਿੱਜੀ ਬੀਮਾ ਹੈ ਜਿਸ ਵਿੱਚ ਕਮੀਆਂ ਹਨ।","ਕਿਸੇ ਭਰੋਸੇਮੰਦ ਨੂੰ ਦੱਸੋ ਕਿ ਹਾਲਤ ਕਿੰਨੀ ਮਾੜੀ ਹੈ","ਲੁਕਾ ਲਵੋ ਅਤੇ ਇਕੱਲੇ ਚੱਲਦੇ ਰਹੋ","ਦੱਸਣਾ ਅਹਿਮ ਹੈ। ਅਸਥਿਰ ਕੰਮ ਮਾੜੀ ਸਿਹਤ ਦਾ ਵੱਡਾ ਕਾਰਨ ਹੈ (Benach et al., 2014)।","ਤੁਸੀਂ ਫ਼ੋਨ ਚੁੱਕਣੇ ਬੰਦ ਕਰ ਦਿੰਦੇ ਹੋ ਅਤੇ ਇਕੱਲੇ ਚੱਲਦੇ ਰਹਿੰਦੇ ਹੋ, ਜਦ ਤੱਕ ਹੋਰ ਨਹੀਂ ਚੱਲ ਹੁੰਦਾ। ਕਿਸੇ ਨੂੰ ਪਤਾ ਹੀ ਨਹੀਂ ਸੀ ਕਿ ਹਾਲਤ ਕਿੰਨੀ ਮਾੜੀ ਸੀ।","ਕੈਨੇਡਾ ਅੰਤਰਰਾਸ਼ਟਰੀ ਵਿਦਿਆਰਥੀਆਂ ਦੀਆਂ ਮੌਤਾਂ ਦਾ ਰਿਕਾਰਡ ਨਹੀਂ ਰੱਖਦਾ, ਇਸ ਲਈ ਕੋਈ ਗਿਣਤੀ ਨਹੀਂ ਕਰ ਰਿਹਾ (Sasitharan, 2023)।"],
+["ਇੱਕ ਦੋਸਤ ਤੁਹਾਨੂੰ ਬਰੈਂਪਟਨ ਵਿੱਚ ਤਨਖ਼ਾਹ ਚੋਰੀ ਖ਼ਿਲਾਫ਼ ਪ੍ਰਦਰਸ਼ਨ ਕਰਦੇ ਅੰਤਰਰਾਸ਼ਟਰੀ ਵਿਦਿਆਰਥੀਆਂ ਦੀਆਂ ਵੀਡੀਓ ਦਿਖਾਉਂਦਾ ਹੈ। ਇਹ ਨੌਜਵਾਨ ਸਪੋਰਟ ਨੈੱਟਵਰਕ (NSN) ਹੈ। ਲੇਬਰ ਅਦਾਲਤਾਂ ਵਿੱਚ ਬਹੁਤ ਸਮਾਂ ਲੱਗ ਸਕਦਾ ਹੈ ਅਤੇ ਅਕਸਰ ਬਕਾਏ ਦਾ ਇੱਕ ਹਿੱਸਾ ਹੀ ਮਿਲਦਾ ਹੈ।","NSN ਨਾਲ ਸੰਪਰਕ ਕਰੋ","ਲੇਬਰ ਅਦਾਲਤ ਦੀ ਉਡੀਕ ਕਰੋ","NSN 2021 ਵਿੱਚ ਸ਼ੁਰੂ ਹੋਇਆ, ਜਦੋਂ ਬਰੈਂਪਟਨ ਦੇ ਫਿਊਨਰਲ ਹੋਮਾਂ ਨੇ ਵਿਦਿਆਰਥੀਆਂ ਦੀਆਂ ਖ਼ੁਦਕੁਸ਼ੀਆਂ ਬਾਰੇ ਚੇਤਾਵਨੀ ਦਿੱਤੀ। ਇਹ ਤੁਹਾਡਾ ਮਾਮਲਾ ਪਰਖਦਾ ਹੈ ਅਤੇ ਮਾਲਕ ਨੂੰ ਸਮਾਂ-ਸੀਮਾ ਨਾਲ ਮੰਗ ਸੌਂਪਦਾ ਹੈ (Motla, 2023)।","ਮਹੀਨੇ ਲੰਘ ਜਾਂਦੇ ਹਨ ਪਰ ਤਨਖ਼ਾਹ ਨਹੀਂ ਮਿਲਦੀ। ਦਾਅਵਾ ਪਿਆ ਰਹਿੰਦਾ ਹੈ ਤੇ ਤੁਹਾਡਾ ਪਰਮਿਟ ਮੁੱਕ ਜਾਂਦਾ ਹੈ। ਤੁਸੀਂ ਖ਼ਾਲੀ ਹੱਥ ਮੁੜਦੇ ਹੋ।","ਅਦਾਲਤਾਂ ਹੌਲੀ ਹਨ ਅਤੇ ਅਕਸਰ ਬਕਾਏ ਦਾ ਛੋਟਾ ਹਿੱਸਾ ਹੀ ਦਿੰਦੀਆਂ ਹਨ (Clark, 2022)।"],
+["NSN ਮਾਲਕ ਨੂੰ ਮੰਗ ਸੌਂਪਦਾ ਹੈ। ਮਾਲਕ ਅਣਡਿੱਠਾ ਕਰ ਦਿੰਦਾ ਹੈ। ਮੈਂਬਰ ਰੈਸਟੋਰੈਂਟ ਦੇ ਦਰਵਾਜ਼ੇ ’ਤੇ ਪ੍ਰਦਰਸ਼ਨ ਦੀ ਤਿਆਰੀ ਕਰਦੇ ਹਨ, ਪੰਜਾਬੀ ਵਿੱਚ ਲਿਖੀਆਂ ਤਖ਼ਤੀਆਂ ਅਤੇ ਮੁਫ਼ਤ ਖਾਣੇ ਨਾਲ। ਤੁਸੀਂ ਉਨ੍ਹਾਂ ਨਾਲ ਸਭ ਦੇ ਸਾਹਮਣੇ ਖੜ੍ਹ ਸਕਦੇ ਹੋ। ਮਿਸੀਸਾਗਾ ਦੀ ਇੱਕ ਬੇਕਰੀ ਦੇ ਕਾਮੇ ਦੇਸ਼ ਨਿਕਾਲੇ ਦੇ ਡਰੋਂ ਇੱਕ ਪ੍ਰਦਰਸ਼ਨ ਤੋਂ ਦੂਰ ਰਹੇ ਸਨ।","NSN ਨਾਲ ਦਰਵਾਜ਼ੇ ’ਤੇ ਖੜ੍ਹੋ","ਦੇਸ਼ ਨਿਕਾਲੇ ਦੇ ਡਰੋਂ ਘਰ ਰਹੋ","ਸਭ ਦੇ ਸਾਹਮਣੇ ਆਉਣਾ ਜੋਖ਼ਮ ਹੈ, ਪਰ ਇਕੱਠੇ ਇਹ ਛੋਟਾ ਹੈ। NSN ਦੀ ਸਿੱਖਿਆ ਹੈ ਕਿ ਲੋਕ ਆਪਣੀਆਂ ਸਮੱਸਿਆਵਾਂ ਆਪਣੇ ਹੱਥੀਂ ਹੱਲ ਕਰਦੇ ਹਨ (Dhunna & Gill, 2022)।","ਤੁਸੀਂ ਘਰ ਰਹਿੰਦੇ ਹੋ। ਤੁਹਾਡੇ ਬਿਨਾਂ ਮਾਮਲਾ ਕਮਜ਼ੋਰ ਪੈ ਜਾਂਦਾ ਹੈ ਅਤੇ ਮਾਲਕ ਪੈਸੇ ਰੱਖ ਲੈਂਦਾ ਹੈ। ਡਰ ਤਨਖ਼ਾਹ ਚੋਰੀ ਨੂੰ ਲੁਕਾਈ ਰੱਖਦਾ ਹੈ।","ਦੇਸ਼ ਨਿਕਾਲੇ ਦਾ ਡਰ ਹਰ ਕਾਮੇ ਨੂੰ ਇਕੱਲਾ ਰੱਖਦਾ ਹੈ (Siddiqui, 2024)।"],
+["ਚੈਟ ਹੱਟ ਲਗਭਗ $18,000 ਬਕਾਏ ਵਿੱਚੋਂ $16,495.29 ਦਿੰਦਾ ਹੈ। ਇਹ ਅਸਲੀ ਪੈਸਾ ਹੈ ਅਤੇ ਇਸ ਨਾਲ ਫ਼ਰਕ ਪੈਂਦਾ ਹੈ। ਪਰ ਤੁਹਾਡਾ ਪਰਮਿਟ ਮੁੱਕ ਰਿਹਾ ਹੈ, ਰਹਿਣ ਦਾ ਕੋਈ ਰਾਹ ਹਾਲੇ ਵੀ ਨਹੀਂ, ਅਤੇ ਰੈਸਟੋਰੈਂਟ ਫਿਰ ਭਰਤੀ ਕਰ ਰਿਹਾ ਹੈ।","ਨਿਯਮ ਬਦਲਣ ਦੀ ਲੜਾਈ ਵਿੱਚ NSN ਨਾਲ ਜੁੜੋ","ਪੈਸੇ ਲੈ ਕੇ ਚੁੱਪ-ਚਾਪ ਅੱਗੇ ਵਧੋ","ਤੁਸੀਂ NSN ਨਾਲ ਮਾਰਚ ਕਰਦੇ ਹੋ। ਮਾਲਕਾਂ ਨੇ ਮੈਂਬਰਾਂ ਖ਼ਿਲਾਫ਼ ਮਾਣਹਾਨੀ ਦੇ ਤਿੰਨ ਮੁਕੱਦਮੇ ਕੀਤੇ ਹਨ। ਦੇਸ਼ ਨਿਕਾਲੇ ਦਾ ਸਾਹਮਣਾ ਕਰ ਰਹੇ ਸਾਬਕਾ ਵਿਦਿਆਰਥੀ ਬਰੈਂਪਟਨ ਵਿੱਚ 143 ਦਿਨ ਡੇਰਾ ਲਾ ਕੇ ਬੈਠੇ, ਜੋ 19 ਜਨਵਰੀ, 2025 ਨੂੰ ਖ਼ਤਮ ਹੋਇਆ। ਤੁਸੀਂ ਥੱਕੇ ਹੋ ਅਤੇ ਪੱਕਾ ਨਹੀਂ ਕਿ ਰਹਿ ਸਕੋਗੇ, ਪਰ ਤੁਸੀਂ ਇਕੱਲੇ ਨਹੀਂ ਹੋ।","ਤੁਸੀਂ ਆਪਣੀ ਤਨਖ਼ਾਹ ਅਤੇ ਆਪਣੀ ਚੁੱਪ ਰੱਖ ਲੈਂਦੇ ਹੋ। ਤੁਹਾਡਾ ਪਰਮਿਟ ਮੁੱਕ ਜਾਂਦਾ ਹੈ ਅਤੇ ਰਹਿਣ ਦਾ ਕੋਈ ਰਾਹ ਨਹੀਂ ਖੁੱਲ੍ਹਦਾ। ਕਿਸੇ ਹੋਰ ਵਿਦਿਆਰਥੀ ਨੂੰ ਜਲਦੀ ਹੀ ਉਸੇ ਸ਼ਰਤ ’ਤੇ ਉਹੀ ਕੰਮ ਮਿਲ ਸਕਦਾ ਹੈ।"]]}};
+function T(){return L[lg]}
+function bar(l,v){return '<div class="mt"><span>'+l+'</span><div class="b" role="meter" aria-label="'+l+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+v+'"><i style="width:'+v+'%"></i></div></div>'}
+function ms(){return '<div class="ms">'+bar(T().mo,m)+bar(T().we,w)+'</div>'}
+function art(g){return '<div class="sc"><svg viewBox="0 0 400 200" role="img" aria-label="'+T().cap[g]+'">'+G[g]+'</svg></div>'}
+function put(h,f){last=f;act=null;$('#app').innerHTML='<div class="pg">'+h+'</div>';var t=$('#ttl');if(t)t.focus()}
+function cover(){m=40;w=60;i=0;ord=[0,0,0,1,1,1].sort(function(){return Math.random()-.5});put(art(0)+'<div class="card"><h1 id="ttl" tabindex="-1">'+T().t+'</h1><p>'+T().intro+'</p><p class="note"><strong>'+T().note+'</strong></p><p>'+T().based+'</p><p><button type="button" class="big" id="go">'+T().start+'</button></p></div>',cover);$('#go').onclick=play}
+function play(){sm=m;sw=w;var s=T().s[i],o=function(c,n){return '<button type="button" class="opt" data-c="'+c+'"><b>'+n+'</b>'+s[1+c]+'</button>'};
+put(art(i)+'<div class="card"><h2 id="ttl" tabindex="-1">'+T().sn+' '+(i+1)+' / 6</h2><p>'+s[0]+'</p>'+ms()+'<div class="opts">'+(ord[i]?o(1,1)+o(0,2):o(0,1)+o(1,2))+'</div></div>',play);
+[].forEach.call(document.querySelectorAll('.opt'),function(b){b.onclick=function(){pick(+b.getAttribute('data-c'))}});act=pick}
+function pick(c){var s=T().s[i];
+if(i===5)return end(c);
+if(c===1)return fail();
+m=Math.max(0,Math.min(100,m+FX[i][0]));w=Math.max(0,Math.min(100,w+FX[i][1]));
+put(art(i)+'<div class="card"><h2 id="ttl" tabindex="-1">'+T().why+'</h2><p><strong>'+s[1]+'</strong></p><p>'+s[3]+'</p>'+ms()+'<p><button type="button" class="big" id="nx">'+T().cont+'</button></p></div>',function(){pick(0)});
+$('#nx').onclick=function(){i++;play()}}
+function fail(){var s=T().s[i];
+put(art(6)+'<div class="card"><h2 id="ttl" tabindex="-1">'+T().trap+'</h2><p>'+s[4]+'</p><p><strong>'+T().why+':</strong> '+s[5]+'</p><p class="note">'+T().real+'</p><p><button type="button" class="big" id="rt">'+T().retry+'</button> <button type="button" id="ov">'+T().over+'</button></p></div>',fail);
+$('#rt').onclick=function(){m=sm;w=sw;play()};$('#ov').onclick=cover}
+function end(c){var s=T().s[5];
+put(art(7)+'<div class="card"><h2 id="ttl" tabindex="-1">'+T().end+'</h2><p>'+s[3+c]+'</p>'+ms()+'<p>'+T().nofix+'</p><p><strong>'+T().slogan+'</strong></p><p>'+T().don+'</p><p><a class="btn big" href="'+DON+'" target="_blank" rel="noopener noreferrer">'+T().dbtn+' '+T().tab+'</a></p><p><button type="button" id="ag">'+T().again+'</button></p><p class="note">'+T().real+'</p><p class="src">'+SRC+'</p></div>',function(){end(c)});
+$('#ag').onclick=cover}
+function chrome(){R.lang=lg==='pa'?'pa':'en';R.style.setProperty('--scale',sc);if(hc)R.setAttribute('data-contrast','high');else R.removeAttribute('data-contrast');
+$('#lg').textContent=T().lang;$('#lg').lang=lg==='pa'?'en':'pa';$('#hc').setAttribute('aria-pressed',hc);$('#hc').textContent=lg==='pa'?'ਕੰਟ੍ਰਾਸਟ':'Contrast'}
+$('#lg').onclick=function(){lg=lg==='en'?'pa':'en';sv();chrome();last()};
+$('#bg').onclick=function(){sc=Math.min(1.6,+(sc+.15).toFixed(2));sv();chrome()};
+$('#sm').onclick=function(){sc=Math.max(.9,+(sc-.15).toFixed(2));sv();chrome()};
+$('#hc').onclick=function(){hc=!hc;sv();chrome()};
+document.addEventListener('keydown',function(e){if(act&&(e.key==='1'||e.key==='2'))act(ord[i]?2-e.key:e.key-1)});
+chrome();cover();
+})();
+</script>
+</body>
+</html>
